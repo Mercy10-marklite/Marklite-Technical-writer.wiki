@@ -16,3 +16,5 @@ To make your work easier, there are several templates that represent the differe
 | TASK    | Use it to provide instructional information, answering the question "How to do this?"
 | REFERENCES| Use it to provide additional information, such as a table with reference values, or additional information
 <img width="194" height="88" alt="udemy-logo" src="https://github.com/user-attachments/assets/ef9bad7b-0281-45e9-89ad-90268fbd52d3" />
+
+[https://learn.microsoft.com/en-us/training/modules/get-started-supply-chain-management-dyn365-supply-chain-mgmt/4-cost-accounting](mercy.otitoju@marklite.com)
