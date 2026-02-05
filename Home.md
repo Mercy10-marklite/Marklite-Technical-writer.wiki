@@ -27,7 +27,7 @@ This section helps developers and team members understand the RouteCTRL ecosyste
 - Repository Structure
 
 ## Related Pages
-- [System Architecture](System-Architecture)
+- https://routectrl.com/
 - [Local Development Setup](Local-Development-Setup)
 
 # System Architecture
