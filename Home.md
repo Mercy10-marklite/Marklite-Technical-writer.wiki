@@ -1,182 +1,147 @@
 # RouteCTRL Internal Wiki
 
-Welcome to the RouteCTRL engineering and operations wiki.
+RouteCTRL is a transport and service management solution built for Microsoft Dynamics 365 Supply Chain Management and Business Central.
 
-This wiki contains technical setup guides, architecture notes, integration instructions, and internal processes used by the Marklite teams.
+This wiki contains internal technical documentation, integration guides, deployment processes, and testing standards used by Marklite teams.
 
-## Main Sections
-- Getting Started
-- Environment & Deployment
+## Core Areas
+- Product Overview
+- Application Suite
 - Dynamics 365 Integration
+- Backend & Cloud Services
 - Operator App
-- Backend Services
-- Customer Portal
+- Customer Portals
 - DevOps & Release Process
 - QIK Testing & Documentation
 - Troubleshooting
-- Support Contacts
-# Getting Started
+- Support
+
+# RouteCTRL Product Overview
 
 ## Overview
-This section helps developers and team members understand the RouteCTRL ecosystem and how to begin working with the platform.
+RouteCTRL is a transport and service management platform embedded in Microsoft Dynamics 365.
 
-## Contents
-- System Overview
-- Local Development Setup
-- Required Tools
-- Repository Structure
+It supports:
+- Delivery
+- Pickup
+- Service operations
+- Fleet coordination
+- Carrier shipping
 
-## Related Pages
-- https://routectrl.com/
-- [Local Development Setup](Local-Development-Setup)
+## Core Capabilities
+- Route planning and optimization
+- Operator and vehicle assignment
+- Real-time tracking
+- Proof of delivery (ePOD)
+- Shipment notifications
+- Cost analysis
 
-# System Architecture
+# RouteCTRL Application Suite
 
-## Overview
-RouteCTRL is a cloud-native transportation management platform integrated with Microsoft Dynamics 365.
+RouteCTRL consists of multiple connected applications.
 
 ## Core Components
-- Dynamics 365 SCM / BC module
-- Operator App (Flutter)
-- Command Center
-- Customer Portal
-- Azure Functions backend
-- MongoDB datastore
-- HERE Maps services
 
-## Key Technologies
-- Azure App Services
-- Azure Functions
-- MongoDB Atlas
-- HERE Maps API
-- Flutter
+### Dynamics 365 Supply Chain Module
+Handles route planning, shipment processing, and execution inside SCM.
 
-# Local Development Setup
+### Dynamics 365 Business Central Module
+Provides routing, dispatch, and delivery execution for BC environments.
 
-## Prerequisites
-- Visual Studio / VS Code
-- Dynamics 365 dev environment
-- Node.js (LTS)
-- Flutter SDK
-- Azure CLI
+### Operator App
+Mobile application for operators to:
+- Execute routes
+- Capture proof of delivery
+- Complete checklists
+- Communicate with dispatch
 
-## Steps
-1. Clone the repository.
-2. Configure environment variables.
-3. Start local services.
-4. Connect to test environment.
+### Customer Portals
+- B2B Portal
+- B2C Portal
 
-# Environment Provisioning
-
-## Overview
-RouteCTRL environments are provisioned using automated scripts across three providers.
-
-## Provisioning Order
-1. MongoDB resources
-2. Firebase resources
-3. Azure resources
-
-## Outputs
-- Connection strings
-- Authentication credentials
-- Service endpoints
-# Deployment Process
-
-## Overview
-All deployments are managed through Azure DevOps pipelines.
-
-## Steps
-1. Code committed to main branch.
-2. Build pipeline runs.
-3. Artifacts generated.
-4. Release pipeline deploys to target environment.
-
-## Environments
-- Dev → Test → Staging → UAT → Production
+Used for:
+- Shipment tracking
+- Delivery updates
+- Feedback collection
 
 # Dynamics 365 Integration
+
+RouteCTRL is embedded directly inside Microsoft Dynamics 365.
 
 ## Supported Systems
 - Dynamics 365 Supply Chain Management
 - Dynamics 365 Business Central
 
-## Core Capabilities
-- Route planning
-- Shipment management
-- Operator assignment
-- Proof of delivery
+## Integrated Processes
+- Sales orders
+- Purchase orders
+- Transfer orders
+- Service tasks
 
 # Order Automation
 
 ## Overview
-Orders are automatically sent to RouteCTRL when released or confirmed.
+Orders are automatically transferred to RouteCTRL for planning and execution.
 
-## Order Types
-- Sales Orders
-- Purchase Orders
-- Transfer Orders
-
-## Logic
+## Logic by Order Type
 - Sales Orders: Sent on confirmation.
 - Purchase Orders: Sent on posting/confirmation.
 - Transfer Orders: Sent on release.
 
+# Cloud Architecture
+
+## Core Stack
+- Azure App Services
+- Azure Functions
+- MongoDB Atlas
+- HERE Maps APIs
+- Firebase (legacy components)
+
+## Responsibilities
+- Route processing
+- Tracking
+- Notifications
+- Chat services
+
+# Environment Types
+
+RouteCTRL environments represent separate system instances.
+
+## Types
+- Dev
+- Test
+- Staging
+- Demo
+- UAT
+- Production
+
 # Operator App Overview
 
-## Overview
-The Operator App is used by operators to execute routes, complete deliveries, and capture proof of delivery.
+## Purpose
+The Operator App enables operators to execute assigned routes.
 
-## Key Features
+## Core Functions
 - Route execution
-- ePOD
-- Checklist handling
-- Chat
-- Offline mode
-
-# Operator App Setup
-
-## Steps
-1. Install the app.
-2. Log in with assigned credentials.
-3. Sync assigned routes.
-4. Start route execution.
-
-# Backend Overview
-
-## Core Services
-- Route processing
-- Notification service
-- Chat service
-- Tracking service
-
-## Hosting
-- Azure Functions
-- Azure App Services
-
-# Notification Service
-
-## Overview
-Handles all outbound communication to customers and operators.
-
-## Channels
-- Email
-- SMS
-- WhatsApp
-
-## Providers
-- SendGrid
-- Twilio
+- Proof of delivery
+- Checklist completion
+- Real-time chat
+- Offline support
 
 # Customer Portal Overview
 
-## Portal Types
-- B2B Portal
-- B2C Portal
+RouteCTRL provides two portal types.
 
-## Capabilities
-- Shipment tracking
-- Delivery updates
-- Feedback submission
+## B2B Portal
+Used by business customers to:
+- Track shipments
+- Review delivery status
+- Access order details
+
+## B2C Portal
+Used by end customers to:
+- Track deliveries
+- Receive updates
+- Provide feedback
 
 # DevOps Workflow
 
@@ -186,37 +151,24 @@ Handles all outbound communication to customers and operators.
 - Task
 - Bug
 
-## Process
-1. Feature defined.
-2. User stories created.
-3. Tasks assigned.
-4. Code developed.
-5. QIK testing.
-6. Release notes prepared.
-
-# Release Notes Format
-
-## Structure
-- Release Title and Version
-- Release Date
-- New Features
-- Improvements
-- Bug Fixes
+## Release Flow
+1. Development in Dev environment
+2. Testing in Test/Staging
+3. Customer validation in UAT
+4. Production deployment
 
 # QIK Team Overview
 
-## Purpose
-Quality, Innovation, and Knowledge (QIK) ensures product quality and documentation accuracy.
-
-## Responsibilities
-- Test plans
-- Bug reporting
+The QIK team handles:
 - Feature validation
+- Test plans
+- Bug tracking
 - Tutorial creation
+- Documentation reviews
 
 # Test Plan Structure
 
-## Standard Sections
+Standard sections:
 - Experiment
 - Date/Env
 - Test Plan ID
@@ -229,15 +181,13 @@ Quality, Innovation, and Knowledge (QIK) ensures product quality and documentati
 
 # Common Issues
 
-## Sync Button Not Activating
+## Synchronize Button Not Activating
 After entering credentials, the Synchronize button may remain disabled until the Credentials page is reopened and exited.
 
-## Fix
+## Workaround
 Reopen the Credentials page and exit to activate the button.
 
-# Support
-
-For internal assistance:
+Each environment supports a specific stage of development or customer usage.
 
 - General Support: [support@routectrl.com](https://marklite.com/contact)
 
