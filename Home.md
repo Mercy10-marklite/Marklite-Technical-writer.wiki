@@ -15,6 +15,7 @@ To make your work easier, there are several templates that represent the differe
 | CONCEPT | Use it to provide conceptual information, answering the question "What is this?" 
 | TASK    | Use it to provide instructional information, answering the question "How to do this?"
 | REFERENCES| Use it to provide additional information, such as a table with reference values, or additional information
+
 <img width="194" height="88" alt="udemy-logo" src="https://github.com/user-attachments/assets/ef9bad7b-0281-45e9-89ad-90268fbd52d3" />
 
-[https://open.spotify.com/lyrics](mercy.otitoju@marklite.com)
+[mercy.otitoju@marklite.com](mailto:mercy.otitoju@marklite.com)
