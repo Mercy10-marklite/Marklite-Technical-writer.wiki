@@ -1,195 +1,177 @@
-# RouteCTRL Internal Wiki
+# RouteCTRL: Planning and Executing a Route – Quick Start Guide
 
-RouteCTRL is a transport and service management solution built for Microsoft Dynamics 365 Supply Chain Management and Business Central.
+> **Disclaimer:** This is internal software documentation for RouteCTRL, a transport and service management solution built by Marklite for Microsoft Dynamics 365. The content may change as the product evolves.
 
-This wiki contains internal technical documentation, integration guides, deployment processes, and testing standards used by Marklite teams.
+**_Read Time:5–8 minutes_**
 
-## Core Areas
-- Product Overview
-- Application Suite
-- Dynamics 365 Integration
-- Backend & Cloud Services
-- Operator App
-- Customer Portals
-- DevOps & Release Process
-- QIK Testing & Documentation
-- Troubleshooting
-- Support
+---
 
-# RouteCTRL Product Overview
+## Table of Contents
+- [What is RouteCTRL?](#what-is-routectrl)
+- [What is a Route?](#what-is-a-route)
+- [How to Create a Route Plan](#how-to-create-a-route-plan)
+- [How to Create a Subplan](#how-to-create-a-subplan)
+- [How to Generate a Route](#how-to-generate-a-route)
+- [How to Release a Route](#how-to-release-a-route)
+- [How the Operator Executes the Route](#how-the-operator-executes-the-route)
+- [How to Confirm Deliveries](#how-to-confirm-deliveries)
+- [Additional Quick Actions](#additional-quick-actions)
+- [Support](#support)
 
-## Overview
-RouteCTRL is a transport and service management platform embedded in Microsoft Dynamics 365.
+---
 
-It supports:
-- Delivery
-- Pickup
-- Service operations
-- Fleet coordination
-- Carrier shipping
+## What is RouteCTRL?
+RouteCTRL is a transport and service management solution built for **Microsoft Dynamics 365 Supply Chain Management** and **Business Central**. RouteCTRL is an all-in-one transport and field service management solution for Microsoft Dynamics 365 SCM and BC. It enables route planning, driver dispatch, real-time tracking, and logistics optimization.
 
-## Core Capabilities
-- Route planning and optimization
-- Operator and vehicle assignment
-- Real-time tracking
-- Proof of delivery (ePOD)
-- Shipment notifications
-- Cost analysis
-
-# RouteCTRL Application Suite
-
-RouteCTRL consists of multiple connected applications.
-
-## Core Components
-
-### Dynamics 365 Supply Chain Module
-Handles route planning, shipment processing, and execution inside SCM.
-
-### Dynamics 365 Business Central Module
-Provides routing, dispatch, and delivery execution for BC environments.
-
-### Operator App
-Mobile application for operators to:
-- Execute routes
+It allows businesses to:
+- Plan deliveries and pickups
+- Assign operators and vehicles
+- Track routes in real time
 - Capture proof of delivery
-- Complete checklists
-- Communicate with dispatch
+- Automate shipping and invoicing
 
-### Customer Portals
-- B2B Portal
-- B2C Portal
+<img width="828" height="534" alt="image" src="https://github.com/user-attachments/assets/d5be3eba-31ba-4d3b-acec-34b6fa55928a" />
 
-Used for:
-- Shipment tracking
-- Delivery updates
-- Feedback collection
+---
 
-# Dynamics 365 Integration
+## What is a Route?
+A **route** is the set of stops assigned to an operator for execution.
 
-RouteCTRL is embedded directly inside Microsoft Dynamics 365.
+A route is created through three main steps:
+1. Route Plan
+2. Subplan
+3. Route generation
 
-## Supported Systems
-- Dynamics 365 Supply Chain Management
-- Dynamics 365 Business Central
+<img width="640" height="369" alt="image" src="https://github.com/user-attachments/assets/ab21b07c-8fb0-4824-9f28-8b772d2e31c7" />
 
-## Integrated Processes
-- Sales orders
-- Purchase orders
-- Transfer orders
-- Service tasks
+---
 
-# Order Automation
+## How to Create a Route Plan
+1. Open **RouteCTRL Workspace** in Dynamics 365.
+2. Go to **Route Plans**.
+3. Click **New**.
+4. Enter:
+   - Plan name
+   - Date
+   - Order selection criteria
+5. Save the plan.
+<img width="844" height="432" alt="image" src="https://github.com/user-attachments/assets/da64c06c-5d9d-401e-812e-38f0befb07a8" />
 
-## Overview
-Orders are automatically transferred to RouteCTRL for planning and execution.
+**Expected Result:**  
+A new Route Plan is created and ready for subplan creation.
 
-## Logic by Order Type
-- Sales Orders: Sent on confirmation.
-- Purchase Orders: Sent on posting/confirmation.
-- Transfer Orders: Sent on release.
+---
 
-# Cloud Architecture
+## How to Create a Subplan
+1. Open the created **Route Plan**.
+2. Click **Create Subplan**.
+3. Select the orders to include.
+4. Confirm the selection.
 
-## Core Stack
-- Azure App Services
-- Azure Functions
-- MongoDB Atlas
-- HERE Maps APIs
-- Firebase (legacy components)
+**Expected Result:**  
+A subplan is created containing the selected orders.
 
-## Responsibilities
-- Route processing
-- Tracking
-- Notifications
-- Chat services
+<img width="844" height="432" alt="image" src="https://github.com/user-attachments/assets/73c2ee65-0f21-4423-983b-b94e5e48db50" />
 
-# Environment Types
+---
 
-RouteCTRL environments represent separate system instances.
+## How to Generate a Route
+1. Open the **Subplan**.
+2. Click **Generate Route**.
 
-## Types
-- Dev
-- Test
-- Staging
-- Demo
-- UAT
-- Production
+<img width="844" height="432" alt="image" src="https://github.com/user-attachments/assets/348a55a6-ec7c-452e-b595-b6b6f2fae559" />
 
-# Operator App Overview
+3. Select:
+   - Operator
+   - Vehicle
+4. Confirm the generation.
 
-## Purpose
-The Operator App enables operators to execute assigned routes.
+**Expected Result:**  
+A route is created with individual route legs for each stop.
 
-## Core Functions
-- Route execution
-- Proof of delivery
-- Checklist completion
-- Real-time chat
-- Offline support
+<img width="844" height="432" alt="image" src="https://github.com/user-attachments/assets/d01aafc5-4e3e-4251-9ee8-94bd34bfd2e9" />
 
-# Customer Portal Overview
+---
 
-RouteCTRL provides two portal types.
+## How to Release a Route
+1. Open the generated **Route**.
+2. Click **Release**.
 
-## B2B Portal
-Used by business customers to:
-- Track shipments
-- Review delivery status
-- Access order details
+<img width="844" height="432" alt="image" src="https://github.com/user-attachments/assets/ba5aebe3-a52f-453a-993d-18e9580e000d" />
 
-## B2C Portal
-Used by end customers to:
-- Track deliveries
-- Receive updates
-- Provide feedback
+**Expected Result:**  
+- The route is sent to the Operator App.
+- Order automation actions may trigger:
+  - Shipments
+  - Receipts
+  - Status updates
 
-# DevOps Workflow
+---
 
-## Work Item Types
-- Feature
-- User Story
-- Task
-- Bug
+## How the Operator Executes the Route
+In the **Operator App**:
 
-## Release Flow
-1. Development in Dev environment
-2. Testing in Test/Staging
-3. Customer validation in UAT
-4. Production deployment
+1. Log in.
+2. Sync assigned routes.
+3. Open the route.
+4. Start the route.
 
-# QIK Team Overview
+**Expected Result:**  
+The route status changes to **In Progress**.
 
-The QIK team handles:
-- Feature validation
-- Test plans
-- Bug tracking
-- Tutorial creation
-- Documentation reviews
+<img width="305" height="650" alt="image" src="https://github.com/user-attachments/assets/88c0fdc4-e134-4e8f-87a8-4b0d13fad2a7" />
 
-# Test Plan Structure
+---
 
-Standard sections:
-- Experiment
-- Date/Env
-- Test Plan ID
-- Objective/Hypothesis
-- Methodology
-- Sample Data
-- Test Variations
-- Metrics & Success Criteria
-- Analysis/Conclusion
+## How to Confirm Deliveries
+1. Open a stop in the Operator App.
+2. Confirm delivered quantities.
+3. Capture proof of delivery:
+   - Signature
+   - Photo
+   - Barcode scan (if required)
+4. Complete the stop.
 
-# Common Issues
+**Expected Result:**  
+- Actual quantities are recorded.
+- Status updates in Dynamics 365.
 
-## Synchronize Button Not Activating
-After entering credentials, the Synchronize button may remain disabled until the Credentials page is reopened and exited.
+<img width="305" height="650" alt="image" src="https://github.com/user-attachments/assets/c9530b00-f1bf-4f22-93c5-9a2ff00e2a0a" />
 
-## Workaround
-Reopen the Credentials page and exit to activate the button.
+---
 
-Each environment supports a specific stage of development or customer usage.
+## Additional Quick Actions
+
+### Sync Route
+Refresh route data between the Operator App and the backend.
+
+<img width="305" height="650" alt="image" src="https://github.com/user-attachments/assets/b37dfc15-5c28-402f-bf39-d59f680df57c" />
+
+### Chat
+Communicate with dispatch directly from the route.
+
+<img width="305" height="650" alt="image" src="https://github.com/user-attachments/assets/30a2d497-a721-492b-9518-6ee417858284" />
+
+
+### Skip Stop
+Mark a stop as skipped or attempted.
+
+<img width="305" height="650" alt="image" src="https://github.com/user-attachments/assets/7a33d21c-2f08-474e-b354-7162ed17897d" />
+
+### Break
+Start a break during route execution.
+
+<img width="305" height="650" alt="image" src="https://github.com/user-attachments/assets/220adaf6-864d-4e79-88de-8891d205b661" />
+
+---
+
+## Support
+For assistance:
+
+- RouteCTRL Support:  
+  [support@routectrl.com](mailto:support@routectrl.com)
+
+- Internal Contact:  
+  [mercy.otitoju@marklite.com](mailto:mercy.otitoju@marklite.com)
 
 - General Support: [support@routectrl.com](https://marklite.com/contact)
-
-Or contact:
-[mercy.otitoju@marklite.com](mailto:mercy.otitoju@marklite.com?subject=RouteCTRL%20Support%20Request)
