@@ -168,9 +168,6 @@ Start a break during route execution.
 ## Support
 For assistance:
 
-- RouteCTRL Support:  
-  [support@routectrl.com](mailto:support@routectrl.com)
-
 - Internal Contact:  
   [mercy.otitoju@marklite.com](mailto:mercy.otitoju@marklite.com)
 
